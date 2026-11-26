@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8232c'/%3E%3Cpath d='M3 18h7l3-9 4 15 3-8h9' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yunus Emre Tüysüz">
+<meta property="og:description" content="Machine learning for inverse problems: electrocardiographic imaging and RF sensing. Ph.D. student at METU.">
+<meta property="og:url" content="https://jritzl.github.io/">
+<meta property="og:image" content="https://jritzl.github.io/assets/portrait.jpg">
+<meta name="twitter:card" content="summary">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+[hidden] { display: none !important; }
+</style>
+<title>Yunus Emre Tüysüz</title>
+<meta name="description" content="Yunus Emre Tüysüz: machine learning for inverse problems, electrocardiographic imaging and RF sensing. Research, papers, and life outside the lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<style>
+/* Layout: a personal page told in order. Portrait hero, a strip of ECG paper, then research, papers, path and life in one wide column. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #151a21;
+  --muted: #5b6473;
+  --rule: #dfe3e9;
+  --accent: #b8232c;
+  --accent-soft: rgba(184, 35, 44, 0.08);
+  --grid-minor: rgba(184, 35, 44, 0.10);
+  --grid-major: rgba(184, 35, 44, 0.24);
+  --trace: #151a21;
+
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step--2: 0.75rem;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: clamp(1.625rem, 3vw, 2rem);
+  --step-5: clamp(2.5rem, 6vw, 3.75rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116;
+    --surface: #151a21;
+    --ink: #e6e9ee;
+    --muted: #98a2b1;
+    --rule: #28303b;
+    --accent: #f0757c;
+    --accent-soft: rgba(240, 117, 124, 0.10);
+    --grid-minor: rgba(240, 117, 124, 0.08);
+    --grid-major: rgba(240, 117, 124, 0.19);
+    --trace: #e6e9ee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116;
+  --surface: #151a21;
+  --ink: #e6e9ee;
+  --muted: #98a2b1;
+  --rule: #28303b;
+  --accent: #f0757c;
+  --accent-soft: rgba(240, 117, 124, 0.10);
+  --grid-minor: rgba(240, 117, 124, 0.08);
+  --grid-major: rgba(240, 117, 124, 0.19);
+  --trace: #e6e9ee;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p, figure { margin: 0; }
+ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.monogram {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  text-decoration: none;
+}
+.topbar nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.topbar nav a {
+  font-size: var(--step--1);
+  color: var(--muted);
+  text-decoration: none;
+}
+.topbar nav a:hover { color: var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding-block: 3.5rem 0;
+}
+.hero-text { display: grid; gap: 1.25rem; min-width: 0; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-5);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.intro { display: grid; gap: 0.875rem; max-width: 38rem; font-size: var(--step-1); line-height: 1.6; }
+.intro .hi { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+  margin-top: 0.5rem;
+}
+.stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.875rem 0.75rem 0.875rem 0;
+}
+.stats div + div { padding-left: 0.875rem; border-left: 1px solid var(--rule); }
+.stats dd {
+  order: -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-3);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stats dt { font-size: var(--step--2); color: var(--muted); line-height: 1.35; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+.links li { display: flex; align-items: center; gap: 0.5rem; }
+.copy-btn {
+  font: 500 var(--step--2)/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+}
+.copy-btn:hover { color: var(--ink); border-color: var(--muted); }
+
+.portrait { position: relative; justify-self: end; width: 100%; max-width: 24rem; }
+.portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--rule);
+}
+
+/* ---------- ECG strip ---------- */
+.strip {
+  position: relative;
+  margin-block: 3.5rem 0;
+  background: var(--surface);
+  border-block: 1px solid var(--rule);
+}
+.strip canvas { display: block; width: 100%; height: 120px; }
+.strip figcaption {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 0.1rem 0.375rem;
+}
+
+/* ---------- Sections ---------- */
+main { display: grid; gap: 5.5rem; padding-block: 5rem 0; }
+section { scroll-margin-top: 1.5rem; display: grid; gap: 1.75rem; min-width: 0; }
+.sec-head { display: grid; gap: 0.5rem; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-3);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.prose { max-width: 42rem; display: grid; gap: 0.875rem; }
+.toolbox { font-size: 0.9375rem; color: var(--muted); max-width: 42rem; }
+.toolbox strong { color: var(--ink); font-weight: 500; }
+.cite { font-family: var(--font-mono); font-size: 0.8125rem; white-space: nowrap; }
+
+/* Research threads */
+.threads { display: grid; }
+.thread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--rule);
+}
+.thread:last-child { border-bottom: 1px solid var(--rule); }
+.thread-head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+.thread-head h3 { font-size: var(--step-0); font-weight: 600; }
+.thread-head .where { font-size: var(--step--1); color: var(--muted); }
+.thread-head .refs { margin-left: auto; font-family: var(--font-mono); font-size: var(--step--1); }
+.cell { position: relative; font-size: 0.9375rem; line-height: 1.5; }
+.cell .k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.125rem;
+}
+.cell:not(:last-of-type)::after {
+  content: "→";
+  position: absolute;
+  right: -1.4rem;
+  top: 1.05rem;
+  color: var(--accent);
+}
+
+/* Papers */
+.pubs-group { display: grid; gap: 0.75rem; }
+.pubs { display: grid; }
+.pub {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.9rem 0.5rem 0.9rem 0;
+  border-top: 1px solid var(--rule);
+  transition: background 0.4s;
+  scroll-margin-top: 1.5rem;
+}
+.pub:last-child { border-bottom: 1px solid var(--rule); }
+.pub:target { background: var(--accent-soft); }
+.pub .n { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); text-align: right; }
+.pub .body { display: grid; gap: 0.2rem; min-width: 0; }
+.pub .title { font-weight: 500; line-height: 1.45; }
+.pub .meta { font-size: 0.875rem; color: var(--muted); }
+.pub .meta strong { color: var(--ink); font-weight: 600; }
+.pub .meta i { color: var(--ink); }
+.pub .side { display: flex; gap: 0.375rem; flex-wrap: wrap; justify-content: flex-end; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.125rem 0.4rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tag.review { border-color: var(--accent); color: var(--accent); }
+a.tag { text-decoration: none; }
+a.tag:hover { color: var(--ink); border-color: var(--muted); }
+
+/* Path (timeline) */
+.path { display: grid; max-width: 48rem; }
+.path li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.path .yr {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.path .what {
+  position: relative;
+  padding: 0.15rem 0 2rem 1.5rem;
+  border-left: 1px solid var(--rule);
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.path li:last-child .what { padding-bottom: 0.25rem; }
+.path .what::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.path h3 { font-size: var(--step-0); font-weight: 600; line-height: 1.4; }
+.path p { font-size: 0.9375rem; color: var(--muted); }
+.path p strong { color: var(--ink); font-weight: 500; }
+
+/* Life */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.card .media { aspect-ratio: 1 / 1; background: #0b0f14; }
+.card .media img, .card .media canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .media.paper { background: var(--surface); border-bottom: 1px solid var(--rule); }
+.card .text { display: grid; gap: 0.5rem; align-content: start; padding: 1.125rem 1.25rem 1.25rem; }
+.card h3 { font-size: var(--step-1); font-weight: 600; }
+.card p { font-size: 0.9375rem; color: var(--muted); }
+.rank { display: grid; gap: 0.375rem; font-size: 0.9375rem; }
+.rank li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.rank span:first-child { color: var(--muted); }
+.rank strong { font-weight: 600; }
+.handle { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+
+.album-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; }
+.album-head h3 { font-size: var(--step-1); font-weight: 600; }
+.album {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.album figure { display: grid; gap: 0.5rem; min-width: 0; }
+.album img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--rule);
+}
+.album figcaption { font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted); letter-spacing: 0.02em; }
+
+/* Contact */
+.contact {
+  margin-top: 6rem;
+  border-top: 1px solid var(--ink);
+  padding-block: 2.5rem 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 3rem;
+  align-items: end;
+}
+.contact .sec-head p { color: var(--muted); max-width: 32rem; }
+.fine {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--muted);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 2.5rem; }
+  .portrait { order: -1; justify-self: start; max-width: 13rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+  .card { grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto; }
+  .card .media { aspect-ratio: auto; min-height: 10rem; }
+  .card .media.paper { border-bottom: 0; border-right: 1px solid var(--rule); }
+  .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .topbar nav { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .thread { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+  .cell:not(:last-of-type)::after { display: none; }
+  .thread-head .refs { margin-left: 0; }
+  .pub { grid-template-columns: 2rem minmax(0, 1fr); }
+  .pub .side { grid-column: 2; justify-content: flex-start; }
+  .path li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .path .yr { text-align: left; }
+  .card { grid-template-columns: 7.5rem minmax(0, 1fr); }
+  .card .media { min-height: 7.5rem; }
+  .strip canvas { height: 104px; }
+  main { gap: 4rem; padding-top: 3.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="monogram" href="#top" id="top">Y. E. Tüysüz</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#life">Life</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-text">
+      <p class="label">Ankara, Türkiye · METU Electrical &amp; Electronics Engineering</p>
+      <h1>Yunus Emre Tüysüz</h1>
+      <div class="intro">
+        <p class="hi">Hi, I’m Yunus Emre.</p>
+        <p>I’m a Ph.D. student at METU and an algorithm engineer at ASELSAN. I build machine-learning models that work backwards from what a sensor records to what caused it.</p>
+        <p>In the lab, that means reconstructing the heart’s electrical activity from voltages measured on the torso. At ASELSAN, it means finding drones and radios in crowded spectrum and estimating position and range from Wi-Fi signals.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>B.Sc. CGPA, out of 4.00</dt><dd>3.90</dd></div>
+        <div><dt>Rank in a department of 378</dt><dd>7th</dd></div>
+        <div><dt>Nationwide in ALES</dt><dd>18th</dd></div>
+        <div><dt>Papers, 4 published and 3 under review</dt><dd>7</dd></div>
+      </dl>
+      <ul class="links">
+        <li><a class="email-text" href="mailto:jwarsemre@gmail.com">jwarsemre@gmail.com</a><button type="button" class="copy-btn" data-copy="jwarsemre@gmail.com">Copy</button></li>
+        <li><a href="https://github.com/jritzl" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/yunus-emre-tuysuz" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <img src="assets/portrait.jpg" width="880" height="1100" alt="Yunus Emre smiling in front of a tiled building with a blue ribbed dome">
+    </figure>
+  </section>
+
+  <figure class="strip" aria-hidden="true">
+    <canvas id="ecg"></canvas>
+    <figcaption>25 mm/s · 10 mm/mV</figcaption>
+  </figure>
+
+  <main>
+    <section id="research" aria-labelledby="h-research">
+      <div class="sec-head">
+        <p class="label">Research</p>
+        <h2 id="h-research">Working backwards from measurements</h2>
+      </div>
+      <div class="prose">
+        <p>Most of my work shares one structure. A sensor sees an indirect, noisy and often incomplete view of what we care about, and a model has to recover the field underneath. I design these models to respect the geometry and dynamics of the problem: graph layers for the spatial layout of the measurements, temporal networks for how the field evolves, and structure-aware training that keeps reconstructions spatially consistent.</p>
+        <p>The ideas travel well. The graph and temporal architectures I built for electrocardiographic imaging now drive my work on Wi-Fi localization.</p>
+      </div>
+
+      <div class="threads">
+        <article class="thread">
+          <div class="thread-head">
+            <h3>Electrocardiographic imaging</h3>
+            <span class="where">METU Heart Research Lab</span>
+            <span class="refs"><a href="#pub-1">[1]</a> <a href="#pub-5">[5]</a></span>
+          </div>
+          <p class="cell"><span class="k">Input</span>Body-surface potentials</p>
+          <p class="cell"><span class="k">Method</span>FastKAN–GNN–TCN spatiotemporal inverse network; federated learning across centres</p>
+          <p class="cell"><span class="k">Output</span>Epicardial potentials, activation times, excitation origins</p>
+        </article>
+        <article class="thread">
+          <div class="thread-head">
+            <h3>Wi-Fi sensing and localization</h3>
+            <span class="where">METU · ASELSAN</span>
+            <span class="refs"><a href="#pub-6">[6]</a> <a href="#pub-7">[7]</a></span>
+          </div>
+          <p class="cell"><span class="k">Input</span>Wi-Fi channel state information (CSI)</p>
+          <p class="cell"><span class="k">Method</span>Geometry-aware encoding with temporal field refinement; learned delay gating</p>
+          <p class="cell"><span class="k">Output</span>Indoor position and device-free range</p>
+        </article>
+        <article class="thread">
+          <div class="thread-head">
+            <h3>RF signal detection</h3>
+            <span class="where">ASELSAN</span>
+            <span class="refs"><a href="#pub-3">[3]</a></span>
+          </div>
+          <p class="cell"><span class="k">Input</span>Wideband spectrum and time–frequency maps</p>
+          <p class="cell"><span class="k">Method</span>YOLO-based spectrogram detection with data augmentation</p>
+          <p class="cell"><span class="k">Output</span>Drone and communication signals in composite RF environments</p>
+        </article>
+        <article class="thread">
+          <div class="thread-head">
+            <h3>Uncertainty quantification</h3>
+            <span class="where">TU Eindhoven</span>
+            <span class="refs"><a href="#pub-2">[2]</a> <a href="#pub-4">[4]</a></span>
+          </div>
+          <p class="cell"><span class="k">Input</span>Uncertain skull and tissue properties</p>
+          <p class="cell"><span class="k">Method</span>Polynomial chaos expansion with Sim4Life acoustic simulation</p>
+          <p class="cell"><span class="k">Output</span>Uncertainty in low-intensity focused ultrasound stimulation</p>
+        </article>
+      </div>
+      <p class="toolbox"><strong>Toolbox</strong> · Python, MATLAB, C, C#, VHDL · deep, graph and sequence learning, self-supervised learning, GPU training · regularization, statistical and RF signal processing, time–frequency analysis · Git, Sim4Life, Vivado, Siemens NX</p>
+    </section>
+
+    <section id="papers" aria-labelledby="h-papers">
+      <div class="sec-head">
+        <p class="label">Papers</p>
+        <h2 id="h-papers">Publications</h2>
+      </div>
+      <div class="pubs-group">
+        <h3 class="label">Published</h3>
+        <ol class="pubs">
+          <li class="pub" id="pub-1">
+            <span class="n">[1]</span>
+            <div class="body">
+              <p class="title">Comparative Evaluation of FastKAN, MLP and ResNet Architectures for Body Surface Potential Reconstruction under Lead Dropout and Additive Noise</p>
+              <p class="meta"><strong>Tüysüz, Y.E.</strong>, Akar, G.B., Serinağaoğlu Doğrusöz, Y. · <i>Computing in Cardiology (CinC 2026)</i></p>
+            </div>
+            <div class="side"><span class="tag">2026</span></div>
+          </li>
+          <li class="pub" id="pub-2">
+            <span class="n">[2]</span>
+            <div class="body">
+              <p class="title">Exploiting Polynomial Chaos Expansion for Rapid Assessment of the Impact of Tissue Property Uncertainties in Low-Intensity Focused Ultrasound Stimulation</p>
+              <p class="meta">Sumser, K., Mestrom, R.M.C., <strong>Tüysüz, Y.E.</strong>, Paulides, M.M. · <i>Bioelectromagnetics, 46(3)</i></p>
+            </div>
+            <div class="side"><a class="tag" href="https://doi.org/10.1002/bem.70004" target="_blank" rel="noopener">DOI ↗</a><span class="tag">2025</span></div>
+          </li>
+          <li class="pub" id="pub-3">
+            <span class="n">[3]</span>
+            <div class="body">
+              <p class="title">Signal Detection in Composite RF Environments Using YOLO and Data Augmentation Techniques</p>
+              <p class="meta"><strong>Tüysüz, Y.E.</strong>, Akdemir, E., Vural, M. · <i>33rd Signal Processing and Communications Applications Conference (SIU 2025)</i></p>
+            </div>
+            <div class="side"><span class="tag">2025</span></div>
+          </li>
+          <li class="pub" id="pub-4">
+            <span class="n">[4]</span>
+            <div class="body">
+              <p class="title">Polynomial Chaos Expansion Based Skull Uncertainty Analysis of Low Intensity Focused Ultrasound Modulation</p>
+              <p class="meta">Sumser, K., <strong>Tüysüz, Y.E.</strong>, Mestrom, R.M.C., Paulides, M.M. · <i>2nd BeNe Brain Stimulation Conference</i></p>
+            </div>
+            <div class="side"><span class="tag">2023</span></div>
+          </li>
+        </ol>
+      </div>
+      <div class="pubs-group">
+        <h3 class="label">Under review</h3>
+        <ol class="pubs">
+          <li class="pub" id="pub-5">
+            <span class="n">[5]</span>
+            <div class="body">
+              <p class="title">Federated Geometry-Independent Localization of Ventricular Excitation Origins from Body-Surface Potentials</p>
+              <p class="meta"><strong>Tüysüz, Y.E.</strong>, Alacali, I.E., Serbetci, B. · <i>submitted to IEEE ICASSP 2027</i></p>
+            </div>
+            <div class="side"><span class="tag review">In review</span></div>
+          </li>
+          <li class="pub" id="pub-6">
+            <span class="n">[6]</span>
+            <div class="body">
+              <p class="title">Geometry-Aware Encoding and Temporal Field Refinement for CSI-Based Indoor Localization</p>
+              <p class="meta"><strong>Tüysüz, Y.E.</strong>, Akar, G.B., Serinağaoğlu Doğrusöz, Y. · <i>submitted to IEEE WCNC 2027</i></p>
+            </div>
+            <div class="side"><span class="tag review">In review</span></div>
+          </li>
+          <li class="pub" id="pub-7">
+            <span class="n">[7]</span>
+            <div class="body">
+              <p class="title">Coarse-to-Fine Wi-Fi CSI Ranging With Learned Delay Gating and Motion-Filtered Power Readout</p>
+              <p class="meta"><strong>Tüysüz, Y.E.</strong>, Vural, M. · <i>submitted to IEEE VTC2027-Spring</i></p>
+            </div>
+            <div class="side"><span class="tag review">In review</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="path" aria-labelledby="h-path">
+      <div class="sec-head">
+        <p class="label">Path</p>
+        <h2 id="h-path">How I got here</h2>
+      </div>
+      <ol class="path">
+        <li>
+          <span class="yr">2019</span>
+          <div class="what">
+            <h3>Started electrical engineering at METU</h3>
+            <p>B.Sc. in Electrical and Electronics Engineering at Middle East Technical University, Ankara.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2022</span>
+          <div class="what">
+            <h3>Joined the METU Heart Research Lab</h3>
+            <p>My first project was a hybrid CNN–Transformer for ECG classification on the MIT-BIH Arrhythmia Database, plus MATLAB tools for looking at inverse solutions. That summer I wrote a UART in VHDL and a C# chat app at Arke Telekom, and our team built a 2D space game in Unity in a single day at the NASA Space Apps Challenge.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2023</span>
+          <div class="what">
+            <h3>A summer at TU Eindhoven</h3>
+            <p>Research internship in the EM4C&amp;C Lab with Asst. Prof. Kemal Sumser and Prof. Maarten Paulides. I built a polynomial-chaos-expansion framework for uncertainty in focused-ultrasound neurostimulation, which became a journal paper <a class="cite" href="#pub-2">[2]</a> and a conference contribution <a class="cite" href="#pub-4">[4]</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2024</span>
+          <div class="what">
+            <h3>Graduated, joined ASELSAN, started the M.Sc.</h3>
+            <p>Finished the B.Sc. with <strong>3.90 / 4.00</strong>, 7th of 378 in the department. At ASELSAN I design detection and classification algorithms for RF signals and drones <a class="cite" href="#pub-3">[3]</a>, along with speech and voice-transformation work, and I’m an official member of <strong>NATO STO IST-SET-204</strong> on RF-based detection of unmanned aerial systems. My ECG work won the Public Best Award at METU GradStar EEE.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2026</span>
+          <div class="what">
+            <h3>M.Sc. done, Ph.D. started</h3>
+            <p>Finished the M.Sc. with <strong>3.79 / 4.00</strong> and a thesis on a FastKAN-based spatiotemporal inverse network for epicardial potential reconstruction, with a first-author paper at Computing in Cardiology <a class="cite" href="#pub-1">[1]</a>. Started the Ph.D. at METU with Assoc. Prof. Yeşim Serinağaoğlu Doğrusöz and Prof. Gözde Bozdağı Akar. Three papers are now under review <a class="cite" href="#pub-5">[5–7]</a>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="life" aria-labelledby="h-life">
+      <div class="sec-head">
+        <p class="label">Life</p>
+        <h2 id="h-life">Outside the lab</h2>
+      </div>
+      <p class="prose">Away from the desk you’ll find me on a football pitch, in a ranked queue, or somewhere with mountains and a horse.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="media"><img src="assets/football.jpg" width="640" height="640" loading="lazy" alt="Yunus Emre from behind on a floodlit pitch, wearing a yellow-and-black kit with number 22"></div>
+          <div class="text">
+            <h3>Football</h3>
+            <p>Number 22, name on the back.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media"><img src="assets/lol-master.jpg" width="385" height="385" loading="lazy" alt="League of Legends Master tier emblem above the name Jritzl #Jwars"></div>
+          <div class="text">
+            <h3>Ranked games</h3>
+            <ul class="rank">
+              <li><span>League of Legends</span><strong>Master, Solo/Duo</strong></li>
+              <li><span>Apex Legends</span><strong>Platinum IV</strong></li>
+            </ul>
+            <p class="handle">Jritzl #Jwars</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="media paper"><canvas id="spectro" aria-hidden="true"></canvas></div>
+          <div class="text">
+            <h3>Music</h3>
+            <p>What I’m listening to while models train.</p>
+            <p><a href="https://open.spotify.com/user/morwvlkn8e28yh3t7qqrzfbpi" target="_blank" rel="noopener">My Spotify profile ↗</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="album-head">
+        <h3>Out and about</h3>
+      </div>
+      <div class="album">
+        <figure><img src="assets/horse.jpg" width="720" height="900" loading="lazy" alt="Riding a dark horse along a dirt track across open grassland"><figcaption>On horseback</figcaption></figure>
+        <figure><img src="assets/mountains.jpg" width="720" height="900" loading="lazy" alt="Standing on a trail in a green mountain valley with snowy peaks"><figcaption>Valley trail</figcaption></figure>
+        <figure><img src="assets/travertine.jpg" width="720" height="900" loading="lazy" alt="Sitting on white travertine terraces under a clear sky"><figcaption>White travertines</figcaption></figure>
+        <figure><img src="assets/saddle.jpg" width="720" height="900" loading="lazy" alt="View between a horse's ears across a wide green plain toward distant mountains"><figcaption>View from the saddle</figcaption></figure>
+        <figure><img src="assets/yurts.jpg" width="720" height="900" loading="lazy" alt="Two white yurts on a green meadow under a blue sky"><figcaption>Yurt camp</figcaption></figure>
+        <figure><img src="assets/bars.jpg" width="720" height="900" loading="lazy" alt="Holding a support on parallel bars at an outdoor workout park in the mountains"><figcaption>Parallel bars</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="sec-head">
+      <p class="label">Contact</p>
+      <h2>Get in touch</h2>
+      <p>Email is the fastest way to reach me.</p>
+    </div>
+    <ul class="links">
+      <li><a class="email-text" href="mailto:jwarsemre@gmail.com">jwarsemre@gmail.com</a><button type="button" class="copy-btn" data-copy="jwarsemre@gmail.com">Copy</button></li>
+      <li><a href="https://github.com/jritzl" target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/yunus-emre-tuysuz" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+    </ul>
+    <div class="fine">
+      <span>Yunus Emre Tüysüz · Ankara</span>
+      <span>Updated November 2026</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  /* ---------- Copy email ---------- */
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+      } catch (e) {
+        const target = btn.previousElementSibling;
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = 'Selected';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    });
+  });
+
+  /* ---------- ECG strip: synthetic lead on standard paper (1 mm squares, 25 mm/s, 10 mm/mV) ---------- */
+  const canvas = document.getElementById('ecg');
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const MM = 6, PX_PER_SEC = MM * 25, PX_PER_MV = MM * 10;
+  let W = 0, H = 0, dpr = 1, beats = [], cache = null, raf = 0, onScreen = true;
+  const start = performance.now();
+
+  const gauss = (t, mu, sd, a) => a * Math.exp(-((t - mu) ** 2) / (2 * sd * sd));
+  const beat = t =>
+    gauss(t, 0.16, 0.025, 0.15) + gauss(t, 0.255, 0.010, -0.10) +
+    gauss(t, 0.28, 0.012, 1.05) + gauss(t, 0.305, 0.012, -0.26) +
+    gauss(t, 0.53, 0.05, 0.30);
+
+  function buildBeats(seconds) {
+    beats = [];
+    let t = -0.2, i = 0;
+    while (t < seconds + 1) {
+      beats.push(t);
+      t += 0.82 + 0.05 * Math.sin(i * 1.7) + 0.03 * Math.sin(i * 0.6 + 1);
+      i++;
+    }
+  }
+  function mv(sec) {
+    let v = 0.02 * Math.sin(sec * 1.3);
+    for (const b of beats) {
+      const d = sec - b;
+      if (d > -0.05 && d < 0.85) v += beat(d);
+    }
+    return v;
+  }
+
+  function renderECG() {
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    buildBeats(W / PX_PER_SEC);
+
+    cache = document.createElement('canvas');
+    cache.width = canvas.width;
+    cache.height = canvas.height;
+    const c = cache.getContext('2d');
+    c.scale(dpr, dpr);
+    const minor = token('--grid-minor'), major = token('--grid-major');
+    c.lineWidth = 1;
+    for (let i = 0, x = 0.5; x <= W; i++, x += MM) {
+      c.strokeStyle = i % 5 === 0 ? major : minor;
+      c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+    }
+    for (let i = 0, y = 0.5; y <= H; i++, y += MM) {
+      c.strokeStyle = i % 5 === 0 ? major : minor;
+      c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+    }
+    const base = H * 0.68;
+    c.strokeStyle = token('--trace');
+    c.lineWidth = 1.5;
+    c.lineJoin = 'round';
+    c.beginPath();
+    for (let x = 0; x <= W; x += 0.5) {
+      const y = base - mv(x / PX_PER_SEC) * PX_PER_MV;
+      x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+    frame();
+  }
+
+  function frame(now) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (cache) ctx.drawImage(cache, 0, 0);
+    if (reduceMotion.matches || !now) return;
+    ctx.scale(dpr, dpr);
+    const base = H * 0.68;
+    const head = (((now - start) / 1000) * PX_PER_SEC) % W;
+    const accent = token('--accent');
+    const from = Math.max(0, head - 36);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let x = from; x <= head; x += 0.5) {
+      const y = base - mv(x / PX_PER_SEC) * PX_PER_MV;
+      x === from ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(head, base - mv(head / PX_PER_SEC) * PX_PER_MV, 3, 0, Math.PI * 2); ctx.fill();
+  }
+  function loop(now) { frame(now); raf = requestAnimationFrame(loop); }
+  function play() {
+    cancelAnimationFrame(raf);
+    if (!reduceMotion.matches && onScreen && !document.hidden) raf = requestAnimationFrame(loop);
+    else frame();
+  }
+
+  /* ---------- Music card: a static, made-up spectrogram (time → right, frequency ↑) ---------- */
+  const spec = document.getElementById('spectro');
+  function renderSpectro() {
+    const r = spec.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    spec.width = w * d; spec.height = h * d;
+    const s = spec.getContext('2d');
+    s.setTransform(d, 0, 0, d, 0, 0);
+    s.clearRect(0, 0, w, h);
+    const cols = 44, rows = 44;
+    const cw = w / cols, ch = h / rows;
+    const accent = token('--accent');
+    const notes = [6, 6, 8, 9, 8, 6, 5, 5, 6, 8, 10, 9];
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < cols; i++) {
+      const f0 = notes[Math.floor(i / 4) % notes.length] * 0.42;
+      const env = 0.55 + 0.45 * Math.cos(((i % 4) / 4) * Math.PI);
+      const kick = i % 8 === 0 || i % 8 === 1 ? 1 - (i % 8) * 0.45 : 0;
+      for (let j = 0; j < rows; j++) {
+        const f = j + 0.5;
+        let v = 0;
+        for (let k = 1; k <= 6; k++) {
+          const hf = f0 * k * 1.6;
+          v += (0.95 / k) * Math.exp(-((f - hf) ** 2) / 1.4);
+        }
+        v *= env;
+        v += kick * Math.exp(-f / 4);
+        v += 0.06 * rand();
+        v = Math.min(1, v);
+        if (v < 0.05) continue;
+        s.globalAlpha = 0.08 + 0.92 * v;
+        s.fillStyle = accent;
+        s.fillRect(i * cw + 0.5, h - (j + 1) * ch + 0.5, cw - 1, ch - 1);
+      }
+    }
+    s.globalAlpha = 1;
+  }
+
+  function renderAll() { renderECG(); renderSpectro(); }
+  renderAll();
+  play();
+
+  if ('ResizeObserver' in window) {
+    let lastW = W, lastS = '';
+    new ResizeObserver(() => {
+      const w = Math.round(canvas.getBoundingClientRect().width);
+      if (w !== lastW) { lastW = w; renderECG(); }
+    }).observe(canvas);
+    new ResizeObserver(() => {
+      const r = spec.getBoundingClientRect();
+      const key = Math.round(r.width) + 'x' + Math.round(r.height);
+      if (key !== lastS) { lastS = key; renderSpectro(); }
+    }).observe(spec);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; play(); }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', play);
+  reduceMotion.addEventListener?.('change', play);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', renderAll);
+  new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+</body>
+</html>
