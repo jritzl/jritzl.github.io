@@ -399,17 +399,20 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
 .album-head h3 { font-size: var(--step-1); font-weight: 600; }
 .album {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
 }
-.album figure { display: grid; gap: 0.5rem; min-width: 0; }
-.album img {
-  width: 100%;
+.album figure { display: grid; grid-template-rows: 1fr auto; gap: 0.5rem; min-width: 0; }
+.album .ph {
+  position: relative;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
   border-radius: 4px;
+  overflow: hidden;
   background: var(--rule);
 }
+.album .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.album .wide { grid-column: span 2; }
+.album .wide .ph { aspect-ratio: auto; min-height: 12rem; }
 .album figcaption { font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted); letter-spacing: 0.02em; }
 
 /* Contact */
@@ -445,6 +448,7 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
   .card .media { aspect-ratio: auto; min-height: 10rem; }
   .card .media.paper { border-bottom: 0; border-right: 1px solid var(--rule); }
   .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album .wide .ph { aspect-ratio: 1200 / 727; min-height: 0; }
   .contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
@@ -690,7 +694,7 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
         <p class="label">Life</p>
         <h2 id="h-life">Outside the lab</h2>
       </div>
-      <p class="prose">Away from the desk you’ll find me on a football pitch, in a ranked queue, or somewhere with mountains and a horse.</p>
+      <p class="prose">Away from the desk I play football, go bouldering, train at the gym and play ranked games. When I get the chance, I travel.</p>
 
       <div class="cards">
         <article class="card">
@@ -725,12 +729,13 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
         <h3>Out and about</h3>
       </div>
       <div class="album">
-        <figure><img src="assets/horse.jpg" width="720" height="900" loading="lazy" alt="Riding a dark horse along a dirt track across open grassland"><figcaption>On horseback</figcaption></figure>
-        <figure><img src="assets/mountains.jpg" width="720" height="900" loading="lazy" alt="Standing on a trail in a green mountain valley with snowy peaks"><figcaption>Valley trail</figcaption></figure>
-        <figure><img src="assets/travertine.jpg" width="720" height="900" loading="lazy" alt="Sitting on white travertine terraces under a clear sky"><figcaption>White travertines</figcaption></figure>
-        <figure><img src="assets/saddle.jpg" width="720" height="900" loading="lazy" alt="View between a horse's ears across a wide green plain toward distant mountains"><figcaption>View from the saddle</figcaption></figure>
-        <figure><img src="assets/yurts.jpg" width="720" height="900" loading="lazy" alt="Two white yurts on a green meadow under a blue sky"><figcaption>Yurt camp</figcaption></figure>
-        <figure><img src="assets/bars.jpg" width="720" height="900" loading="lazy" alt="Holding a support on parallel bars at an outdoor workout park in the mountains"><figcaption>Parallel bars</figcaption></figure>
+        <figure><div class="ph"><img src="assets/climbing.jpg" width="720" height="900" loading="lazy" alt="Hanging upside down on an overhanging bouldering wall"></div><figcaption>Bouldering</figcaption></figure>
+        <figure><div class="ph"><img src="assets/gym.jpg" width="720" height="900" loading="lazy" alt="Holding the top of a dip on high bars in a gym lit in purple"></div><figcaption>Gym</figcaption></figure>
+        <figure class="wide"><div class="ph"><img src="assets/team.jpg" width="1200" height="727" loading="lazy" alt="Team photo of seven players in orange bibs on an indoor court"></div><figcaption>Tournament team</figcaption></figure>
+        <figure><div class="ph"><img src="assets/mammoth.jpg" width="720" height="900" loading="lazy" alt="Standing with arms crossed under a mammoth skeleton in a museum hall"></div><figcaption>Meeting a mammoth</figcaption></figure>
+        <figure><div class="ph"><img src="assets/horse.jpg" width="720" height="900" loading="lazy" alt="Riding a dark horse along a dirt track across open grassland"></div><figcaption>Kyrgyzstan</figcaption></figure>
+        <figure><div class="ph"><img src="assets/travertine.jpg" width="720" height="900" loading="lazy" alt="Sitting on white travertine terraces under a clear sky"></div><figcaption>White travertines</figcaption></figure>
+        <figure><div class="ph"><img src="assets/saddle.jpg" width="720" height="900" loading="lazy" alt="View between a horse's ears across a wide green plain toward distant mountains"></div><figcaption>Kyrgyzstan, from the saddle</figcaption></figure>
       </div>
     </section>
   </main>
