@@ -524,7 +524,7 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
       </div>
       <div class="prose">
         <p>Most of my work shares one structure. A sensor sees an indirect, noisy and often incomplete view of what we care about, and a model has to recover the field underneath. I design these models to respect the geometry and dynamics of the problem: graph layers for the spatial layout of the measurements, temporal networks for how the field evolves, and structure-aware training that keeps reconstructions spatially consistent.</p>
-        <p>The ideas travel well. The graph and temporal architectures I built for electrocardiographic imaging now drive my work on Wi-Fi localization.</p>
+        <p>The ideas travel well. The graph and temporal architectures I built for electrocardiographic imaging now drive my work on Wi-Fi localization. I also train such models across sites that cannot pool their data: one federated localizer serves several torsos and electrode layouts <a class="cite" href="#pub-5">[5]</a>.</p>
       </div>
 
       <div class="threads">
@@ -532,17 +532,17 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
           <div class="thread-head">
             <h3>Electrocardiographic imaging</h3>
             <span class="where">METU Heart Research Lab</span>
-            <span class="refs"><a href="#pub-1">[1]</a> <a href="#pub-5">[5]</a></span>
+            <span class="refs"><a href="#pub-1">[1]</a> <a href="#pub-5">[5]</a> <a href="#pub-6">[6]</a></span>
           </div>
           <p class="cell"><span class="k">Input</span>Body-surface potentials</p>
-          <p class="cell"><span class="k">Method</span>FastKAN–GNN–TCN spatiotemporal inverse network; federated learning across centres</p>
+          <p class="cell"><span class="k">Method</span>FastKAN–GNN–TCN spatiotemporal inverse network; federated learning across torsos and electrode layouts</p>
           <p class="cell"><span class="k">Output</span>Epicardial potentials, activation times, excitation origins</p>
         </article>
         <article class="thread">
           <div class="thread-head">
             <h3>Wi-Fi sensing and localization</h3>
             <span class="where">METU · ASELSAN</span>
-            <span class="refs"><a href="#pub-6">[6]</a> <a href="#pub-7">[7]</a></span>
+            <span class="refs"><a href="#pub-7">[7]</a> <a href="#pub-8">[8]</a></span>
           </div>
           <p class="cell"><span class="k">Input</span>Wi-Fi channel state information (CSI)</p>
           <p class="cell"><span class="k">Method</span>Geometry-aware encoding with temporal field refinement; learned delay gating</p>
@@ -615,26 +615,34 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
         </ol>
       </div>
       <div class="pubs-group">
-        <h3 class="label">Under review</h3>
+        <h3 class="label">Submitted / under review</h3>
         <ol class="pubs">
           <li class="pub" id="pub-5">
             <span class="n">[5]</span>
+            <div class="body">
+              <p class="title">One Model, Many Torsos: A Simulation Study of Federated Localization of Ventricular Excitation Origins Across Electrode Layouts</p>
+              <p class="meta"><strong>Tüysüz, Y.E.</strong>, Alacali, I.E., Serbetci, B. · <i>submitted to Physiological Measurement (journal)</i></p>
+            </div>
+            <div class="side"><span class="tag review">Submitted</span></div>
+          </li>
+          <li class="pub" id="pub-6">
+            <span class="n">[6]</span>
             <div class="body">
               <p class="title">Federated Geometry-Independent Localization of Ventricular Excitation Origins from Body-Surface Potentials</p>
               <p class="meta"><strong>Tüysüz, Y.E.</strong>, Alacali, I.E., Serbetci, B. · <i>submitted to IEEE ICASSP 2027</i></p>
             </div>
             <div class="side"><span class="tag review">In review</span></div>
           </li>
-          <li class="pub" id="pub-6">
-            <span class="n">[6]</span>
+          <li class="pub" id="pub-7">
+            <span class="n">[7]</span>
             <div class="body">
               <p class="title">Geometry-Aware Encoding and Temporal Field Refinement for CSI-Based Indoor Localization</p>
               <p class="meta"><strong>Tüysüz, Y.E.</strong>, Akar, G.B., Serinağaoğlu Doğrusöz, Y. · <i>submitted to IEEE WCNC 2027</i></p>
             </div>
             <div class="side"><span class="tag review">In review</span></div>
           </li>
-          <li class="pub" id="pub-7">
-            <span class="n">[7]</span>
+          <li class="pub" id="pub-8">
+            <span class="n">[8]</span>
             <div class="body">
               <p class="title">Coarse-to-Fine Wi-Fi CSI Ranging With Learned Delay Gating and Motion-Filtered Power Readout</p>
               <p class="meta"><strong>Tüysüz, Y.E.</strong>, Vural, M. · <i>submitted to IEEE VTC2027-Spring</i></p>
@@ -683,7 +691,7 @@ a.tag:hover { color: var(--ink); border-color: var(--muted); }
           <span class="yr">2026</span>
           <div class="what">
             <h3>M.Sc. done, Ph.D. started</h3>
-            <p>Finished the M.Sc. with <strong>3.79 / 4.00</strong> and a thesis on a FastKAN-based spatiotemporal inverse network for epicardial potential reconstruction, with a first-author paper at Computing in Cardiology <a class="cite" href="#pub-1">[1]</a>. Started the Ph.D. at METU with Assoc. Prof. Yeşim Serinağaoğlu Doğrusöz and Prof. Gözde Bozdağı Akar. Three papers are now under review <a class="cite" href="#pub-5">[5–7]</a>.</p>
+            <p>Finished the M.Sc. with <strong>3.79 / 4.00</strong> and a thesis on a FastKAN-based spatiotemporal inverse network for epicardial potential reconstruction, with a first-author paper at Computing in Cardiology <a class="cite" href="#pub-1">[1]</a>. Started the Ph.D. at METU with Assoc. Prof. Yeşim Serinağaoğlu Doğrusöz and Prof. Gözde Bozdağı Akar. Four papers are now submitted or under review, one of them a journal manuscript <a class="cite" href="#pub-5">[5–8]</a>.</p>
           </div>
         </li>
       </ol>
